@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz santo, mamá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+
+/* Layout: one centered column, one card per step — sky at night above the stadium, gold ticket at the end */
+:root{
+  --night:#1b1638;
+  --night-2:#2a2252;
+  --star:#f3e6c4;
+  --gold:#e2b55a;
+  --rose:#e98a8a;
+  --ink:#1b1638;
+  --paper:#fbf4e4;
+  --muted:#b9b0d9;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% 0%, var(--night-2) 0%, var(--night) 60%) fixed, var(--night);
+  color:var(--star);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.5;
+  padding-inline:16px;
+  padding-block:24px 40px;
+  overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(243,230,196,.2);transition:background .3s}
+.dots i.on{background:var(--gold)}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,10vw,46px)}
+h1 em{color:var(--gold);font-style:italic}
+h2{font-size:clamp(24px,7vw,30px)}
+p{margin:0}
+.lead{color:var(--muted)}
+.step{display:flex;flex-direction:column;gap:18px}
+.step[hidden]{display:none!important}
+.clue{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt{
+  text-align:left;padding:14px 16px;border-radius:14px;
+  background:rgba(243,230,196,.06);color:var(--star);
+  border:1px solid rgba(243,230,196,.18);
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.opt:hover{background:rgba(243,230,196,.11)}
+.opt:focus-visible,.cta:focus-visible,.link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.opt.right{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.opt.wrong{border-color:var(--rose);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:1.5em;font-size:15px;color:var(--muted)}
+.cta{
+  align-self:flex-start;padding:14px 26px;border-radius:999px;border:0;
+  background:var(--gold);color:var(--ink);font-weight:600;letter-spacing:.02em;
+}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px 0;font-size:14px;align-self:center}
+
+/* Ticket */
+.ticket-wrap{position:relative;width:100%;aspect-ratio:3/4.2;max-width:100%;border-radius:18px;overflow:hidden}
+.ticket{
+  position:absolute;inset:0;background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;padding:22px 22px 18px;gap:14px;
+}
+.ticket::before,.ticket::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--night);top:62%}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.t-head{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#6a5a8f}
+.t-title{font-family:var(--display);font-size:clamp(30px,9vw,40px);line-height:1.02;font-weight:700}
+.t-title span{display:block;font-style:italic;font-weight:500;font-size:.55em;color:#b0482f;margin-top:6px}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px}
+.t-grid b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6a5a8f;font-weight:600;margin-bottom:2px}
+.t-cut{border-top:2px dashed rgba(27,22,56,.25);margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.t-note{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.2}
+.t-code{font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.12em;color:#6a5a8f;text-align:right}
+.t-stripe{margin:-22px -22px 0;height:16px;background:repeating-linear-gradient(90deg,#b73345 0 18px,var(--paper) 18px 36px)}
+.t-route{grid-column:1/-1}
+.t-route span{display:inline-block;margin-right:6px}
+.t-route span::after{content:" ✦";color:#b0482f}
+.t-route span:last-child::after{content:""}
+
+/* Big top stage */
+.stage{position:relative;display:flex;flex-direction:column;gap:16px;padding-top:150px}
+.bulbs{position:absolute;top:0;left:-8px;right:-8px;height:34px;display:flex;justify-content:space-between;align-items:flex-start}
+.bulbs::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;border-bottom:2px solid rgba(226,181,90,.5);border-radius:0 0 50% 50%}
+.bulbs i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(226,181,90,.7);animation:blink 1.2s infinite}
+.bulbs i:nth-child(odd){animation-delay:.6s;background:var(--rose);box-shadow:0 0 10px 2px rgba(233,138,138,.7)}
+.bulbs i:nth-child(1),.bulbs i:nth-child(11){top:0}.bulbs i:nth-child(2),.bulbs i:nth-child(10){top:10px}.bulbs i:nth-child(3),.bulbs i:nth-child(9){top:18px}.bulbs i:nth-child(4),.bulbs i:nth-child(8){top:24px}.bulbs i:nth-child(5),.bulbs i:nth-child(7){top:28px}.bulbs i:nth-child(6){top:30px}
+@keyframes blink{50%{opacity:.35}}
+.trapeze{position:absolute;top:8px;left:50%;width:120px;margin-left:-60px;height:140px;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+.spot{position:absolute;top:-20px;width:180px;height:620px;pointer-events:none;background:linear-gradient(to bottom,rgba(243,230,196,.28),rgba(243,230,196,0) 85%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;z-index:0}
+.spot.l{left:-60px;animation:sweepL 6s ease-in-out infinite}
+.spot.r{right:-60px;animation:sweepR 6s ease-in-out infinite}
+@keyframes sweepL{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-6deg)}}
+@keyframes sweepR{0%,100%{transform:rotate(28deg)}50%{transform:rotate(6deg)}}
+.stage>.ticket-wrap,.stage>h2,.stage>p,.stage>button{position:relative;z-index:1}
+.stage h2 em{color:var(--gold);font-style:italic}
+.curtain{position:fixed;top:0;bottom:0;width:52%;z-index:5;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#7a1626 0 14px,#a42a3c 14px 30px,#8e1f2f 30px 44px);
+  box-shadow:inset 0 -60px 80px rgba(0,0,0,.35);transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.curtain.l{left:0;transform:translateX(0)}
+.curtain.r{right:0;transform:translateX(0)}
+.curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,#c9993f 10px 20px)}
+.curtain.open.l{transform:translateX(-102%)}
+.curtain.open.r{transform:translateX(102%)}
+.curtain[hidden]{display:none!important}
+#confetti{position:fixed;inset:0;z-index:6;pointer-events:none}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}
+#scratch.gone{opacity:0;pointer-events:none}
+.hint{text-align:center;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="curtain l" id="curtL" hidden></div><div class="curtain r" id="curtR" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+  <div class="top"><span>Feliz santo</span><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+
+  <section class="step" id="s0">
+    <h1>Mamá, tu regalo está <em>escondido</em> en el cielo de Madrid.</h1>
+    <p class="lead">Cuatro pistas. Acierta cada una y al final podrás rascar tu billete.</p>
+    <button class="cta" id="start">Empezar</button>
+  </section>
+
+  <section class="step" id="quiz" hidden>
+    <span class="clue" id="qnum">Pista 1 de 4</span>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="qopts"></div>
+    <p class="msg" id="qmsg" aria-live="polite"></p>
+  </section>
+
+  <section class="step stage" id="final" hidden>
+    <div class="spot l" aria-hidden="true"></div><div class="spot r" aria-hidden="true"></div>
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="trapeze" viewBox="0 0 120 140" aria-hidden="true">
+      <line x1="30" y1="0" x2="30" y2="78" stroke="#e2b55a" stroke-width="1.5"/>
+      <line x1="90" y1="0" x2="90" y2="78" stroke="#e2b55a" stroke-width="1.5"/>
+      <rect x="24" y="76" width="72" height="5" rx="2.5" fill="#f3e6c4"/>
+      <g fill="none" stroke="#e98a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M46 79 L56 96 L64 96 L74 79"/>
+        <path d="M60 96 L60 118"/>
+        <path d="M60 106 L44 120 M60 106 L76 120"/>
+      </g>
+      <circle cx="60" cy="127" r="7" fill="#f3e6c4"/>
+    </svg>
+    <h2 id="ftitle">Pasen y vean… <em>rasca tu billete.</em></h2>
+    <div class="ticket-wrap" style="aspect-ratio:3/4.9">
+      <div class="ticket" aria-label="Vale regalo">
+        <div class="t-stripe"></div>
+        <div class="t-head"><span>Vale regalo</span><span>Madrid · planta 10</span></div>
+        <div class="t-title">Bernabéu Sky<span>by Cirque du Soleil</span></div>
+        <div class="t-grid">
+          <div><b>Pasajeros</b>4 · los de siempre</div>
+          <div><b>Destino</b>El cielo de Madrid</div>
+          <div><b>Fecha</b>La eliges tú</div>
+          <div><b>Válido</b>13 nov – 10 ene</div>
+          <div class="t-route"><b>Recorrido</b><span>Túnel Acordeón</span><span>Las Nubes</span><span>Bosque Eléctrico</span><span>Sky Bar</span></div>
+          <div class="t-route"><b>Incluye</b>Acróbatas, personajes de circo y Madrid a tus pies</div>
+        </div>
+        <div class="t-cut">
+          <p class="t-note">Feliz santo, mamá.<br>Te queremos.</p>
+          <p class="t-code">12·10·2026<br>Nº 0004</p>
+        </div>
+      </div>
+      <canvas id="scratch" aria-hidden="true"></canvas>
+    </div>
+    <p class="hint" id="hint">Pasa el dedo por el billete</p>
+    <button class="link" id="reveal">Descubrir sin rascar</button>
+  </section>
+</main>
+
+<script>
+const Q=[
+  {t:"Está junto a la Castellana y caben más de 80.000 personas.",o:["El Metropolitano","El Santiago Bernabéu","El WiZink Center"],a:1,ok:"Eso es. Pero no vamos a ver fútbol…"},
+  {t:"Allí no vas a pisar el césped. Vas a ir…",o:["A la planta 10, caminando por las alturas","Al vestuario de los jugadores","Al palco del presidente"],a:0,ok:"Arriba del todo, con Madrid a tus pies."},
+  {t:"Y por el camino te vas a encontrar con…",o:["Jugadores firmando autógrafos","Una tuna","Acróbatas y artistas del Circo del Sol"],a:2,ok:"Túneles, nubes, un bosque eléctrico y hasta una estación de tren."},
+  {t:"Última pista: ¿con quién vas?",o:["Tú sola","Con papá","Los cuatro juntos"],a:2,ok:"¡Los cuatro! Ya casi lo tienes."}
+];
+const $=id=>document.getElementById(id);
+const dots=[...$("dots").children];
+let i=0;
+function setDot(n){dots.forEach((d,k)=>d.classList.toggle("on",k<=n))}
+function show(id){["s0","quiz","final"].forEach(s=>$(s).hidden=s!==id)}
+function render(){
+  const q=Q[i];
+  $("qnum").textContent=`Pista ${i+1} de ${Q.length}`;
+  $("qtext").textContent=q.t;$("qmsg").textContent="";
+  const box=$("qopts");box.innerHTML="";
+  q.o.forEach((txt,k)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=txt;b.id=`o${i}-${k}`;
+    b.onclick=()=>{
+      if(k===q.a){
+        b.classList.add("right");$("qmsg").textContent=q.ok;
+        box.querySelectorAll("button").forEach(x=>x.disabled=true);
+        setTimeout(()=>{i++;setDot(i);if(i<Q.length)render();else openStage()},1300);
+      }else{
+        b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
+        $("qmsg").textContent="Casi… prueba otra.";
+      }
+    };
+    box.appendChild(b);
+  });
+  box.firstChild.focus({preventScroll:true});
+}
+$("start").onclick=()=>{show("quiz");render()};
+
+/* Scratch card */
+let done=false;
+function initScratch(){
+  const c=$("scratch"),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  c.width=r.width*dpr;c.height=r.height*dpr;
+  const x=c.getContext("2d");x.scale(dpr,dpr);
+  const g=x.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,"#c9993f");g.addColorStop(.5,"#ecc874");g.addColorStop(1,"#b8862f");
+  x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
+  x.fillStyle="rgba(27,22,56,.55)";x.textAlign="center";
+  x.font="600 13px Figtree, system-ui, sans-serif";
+  for(let yy=40;yy<r.height;yy+=44)for(let xx=(yy/44%2)*40;xx<r.width+40;xx+=80)x.fillText("✦",xx,yy);
+  x.font="italic 500 28px 'Bodoni Moda', Georgia, serif";x.fillStyle="#1b1638";
+  x.fillText("Rasca aquí",r.width/2,r.height/2);
+  x.globalCompositeOperation="destination-out";x.lineCap="round";x.lineJoin="round";x.lineWidth=46;
+  let down=false,last=null,moves=0;
+  const pt=e=>{const b=c.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  c.onpointerdown=e=>{down=true;last=pt(e);c.setPointerCapture(e.pointerId);x.beginPath();x.arc(last.x,last.y,23,0,7);x.fill()};
+  c.onpointermove=e=>{if(!down)return;const p=pt(e);x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(++moves%12===0)check()};
+  c.onpointerup=c.onpointercancel=()=>{down=false;check()};
+  function check(){
+    if(done)return;
+    const d=x.getImageData(0,0,c.width,c.height).data;let clear=0,n=0;
+    for(let k=3;k<d.length;k+=4*16){n++;if(d[k]===0)clear++}
+    if(clear/n>.5)finish();
+  }
+}
+function openStage(){
+  const L=$("curtL"),R=$("curtR");
+  L.hidden=R.hidden=false;L.classList.remove("open");R.classList.remove("open");
+  show("final");scrollTo(0,0);initScratch();
+  setTimeout(()=>{L.classList.add("open");R.classList.add("open")},500);
+  setTimeout(()=>{L.hidden=R.hidden=true},2400);
+}
+function finish(){
+  if(done)return;done=true;
+  $("scratch").classList.add("gone");$("reveal").hidden=true;
+  $("ftitle").innerHTML="¡Tachán! <em>Nos vamos al circo.</em>";
+  $("hint").textContent="Feliz santo, mamá. Elige el día y nos vamos los cuatro.";
+  confetti();
+}
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#e2b55a","#e98a8a","#f3e6c4","#7fd1c7","#b73345"];
+  const ps=Array.from({length:matchMedia("(prefers-reduced-motion: reduce)").matches?0:170},()=>({
+    x:c.width/2+(Math.random()-.5)*80,y:c.height*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,
+    w:6+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,col:cols[Math.random()*cols.length|0]}));
+  let f=0;
+  (function step(){
+    x.clearRect(0,0,c.width,c.height);
+    for(const p of ps){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+    if(++f<240)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+$("reveal").onclick=finish;
+
+/* Stars */
+(function(){
+  const c=$("sky"),x=c.getContext("2d");let s=[];
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){c.width=innerWidth;c.height=innerHeight;s=Array.from({length:Math.round(innerWidth*innerHeight/5200)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,p:Math.random()*6.3}))}
+  function draw(t){x.clearRect(0,0,c.width,c.height);for(const st of s){x.globalAlpha=.35+.45*Math.sin(st.p+t/900);x.fillStyle="#f3e6c4";x.beginPath();x.arc(st.x,st.y,st.r,0,7);x.fill()}if(!still)requestAnimationFrame(draw)}
+  addEventListener("resize",size);size();requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
