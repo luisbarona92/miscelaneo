@@ -125,7 +125,7 @@ p{font-size:16px;line-height:1.55;margin:0 0 14px;color:rgba(244,235,221,.82)}
   <h2>Primera pista.</h2>
   <p>Está bajo el oro. Rasca con el dedo hasta que se lea.</p>
   <div class="sw">
-    <div class="under"><div class="eb" style="color:var(--w)">Nuestro destino</div><div class="c" style="margin-top:10px">41.15° N<br>8.61° O</div><div class="s">Dos noches, tú y yo,<br>en estas coordenadas.</div></div>
+    <div class="under"><div class="eb" style="color:var(--w)">Nuestro destino</div><div class="c" style="margin-top:10px">Su vino es más<br>famoso que ella.</div><div class="s">Es una ciudad. Y está a poco más<br>de una hora de avión.</div></div>
     <canvas id="sc"></canvas>
   </div>
   <p id="s1t" style="text-align:center;font-size:13px;color:rgba(244,235,221,.5);margin-top:10px">Rascado: 0 %</p>
@@ -306,7 +306,7 @@ function initScratch(){
     var d=x.getImageData(0,0,w,h).data,t=0,z=0;
     for(var i=3;i<d.length;i+=64){t++;if(d[i]<40)z++}
     var p=Math.round(z/t*100);$('s1t').textContent='Rascado: '+Math.min(p,100)+' %';
-    if(p>=45){scDone=true;c.style.opacity=0;buzz([30,40,30]);$('b1').disabled=false;$('s1t').textContent='Listo. Apúntalo.'}
+    if(p>=45){scDone=true;c.style.opacity=0;buzz([30,40,30]);$('b1').disabled=false;$('s1t').textContent='Listo. Quédate con esto.'}
   }
   c.onpointerdown=function(e){down=true;c.setPointerCapture(e.pointerId);sc(e)};
   c.onpointermove=function(e){if(down)sc(e)};
@@ -403,7 +403,7 @@ function ck(){
 }
 function hintMore(){
   hc++;
-  var t=['Es una ciudad. Empieza y acaba por la misma letra.','Las coordenadas de la primera prueba no son decorativas. Y lo borroso de la segunda es un puente.','Dos noches, un vino con su nombre y un río. Seis letras.'];
+  var t=['Es una ciudad. Empieza y acaba por la misma letra.','Lo borroso de la segunda prueba es un puente. Cruza un río que nace en Soria.','Dos noches, un vino con su nombre y un río. Seis letras.'];
   $('hint').textContent=t[Math.min(hc-1,2)];
 }
 
