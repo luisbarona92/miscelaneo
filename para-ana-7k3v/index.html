@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#120A12">
+<title>Para Ana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&amp;family=Work+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#120A12;color:#F4EBDD;overflow:hidden;overscroll-behavior:none}
+body{font-family:'Work Sans',system-ui,sans-serif}
+.f{font-family:'Fraunces',Georgia,serif}
+:root{--g:#D9BE87;--w:#7A1E2C;--iv:#F4EBDD;--bl:#1F3A93}
+.scr{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .9s ease;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;padding:64px 22px 40px}
+.scr.on{opacity:1;pointer-events:auto}
+.in{width:100%;max-width:440px;margin:auto}
+.bg{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% -10%,#3a1224 0,#120A12 60%);z-index:-1}
+.hd{position:fixed;top:0;left:0;right:0;padding:18px 22px 0;display:flex;justify-content:center;gap:10px;z-index:9;pointer-events:none}
+.dot{width:26px;height:2px;background:rgba(217,190,135,.25);transition:background .6s}
+.dot.d{background:var(--g)}
+.eb{font-size:11px;letter-spacing:.32em;font-weight:500;color:var(--g);text-transform:uppercase}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:300;margin:8px 0 12px;line-height:1.1}
+h1{font-size:clamp(34px,10vw,48px)}
+h2{font-size:clamp(28px,8vw,36px)}
+p{font-size:16px;line-height:1.55;margin:0 0 14px;color:rgba(244,235,221,.82)}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#E6CE9B,#C9A55C);color:#2a1410;font:600 14px 'Work Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:18px;box-shadow:0 8px 30px rgba(201,165,92,.25)}
+.btn.g{background:transparent;color:var(--g);border:1px solid rgba(217,190,135,.45);box-shadow:none;font-size:12px;padding:12px;margin-top:10px}
+.btn[disabled]{opacity:.25;box-shadow:none}
+.hide{display:none!important}
+.fade{animation:fi .8s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* cover */
+.mono{width:96px;height:96px;border-radius:50%;margin:0 auto 26px;border:1px solid var(--g);display:flex;align-items:center;justify-content:center;font:italic 300 46px 'Fraunces',serif;color:var(--g);box-shadow:0 0 0 6px rgba(217,190,135,.08),0 0 60px rgba(201,165,92,.18)}
+.trk{position:relative;height:60px;border-radius:999px;border:1px solid rgba(217,190,135,.5);background:rgba(217,190,135,.06);margin-top:34px;touch-action:none;overflow:hidden}
+.trk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.3em;color:rgba(217,190,135,.7);text-transform:uppercase;padding-left:40px}
+.kn{position:absolute;left:4px;top:4px;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#E6CE9B,#C9A55C);display:flex;align-items:center;justify-content:center;color:#2a1410;font-size:20px}
+/* scratch */
+.sw{position:relative;margin:22px 0 6px;height:230px;border-radius:14px;overflow:hidden;border:1px solid rgba(217,190,135,.5)}
+.under{position:absolute;inset:0;background:var(--iv);color:#1B2540;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.under .c{font:400 clamp(26px,7.6vw,34px) 'Fraunces',serif;color:var(--w);letter-spacing:.02em}
+.under .s{font-size:13px;letter-spacing:.1em;margin-top:12px;color:#33405F;line-height:1.5}
+#sc{position:absolute;inset:0;touch-action:none;width:100%;height:100%;transition:opacity .8s}
+/* puzzle */
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(86vw,380px);margin:22px auto 0;aspect-ratio:1;transition:gap .8s}
+.pz.ok{gap:0}
+.tl{position:relative;overflow:hidden;border-radius:6px;transition:border-radius .8s}
+.pz.ok .tl{border-radius:0}
+.tl canvas{width:100%;height:100%;display:block;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.cap{text-align:center;font:italic 300 19px 'Fraunces',serif;color:var(--g);margin-top:14px;min-height:28px}
+/* camera */
+.vf{position:relative;width:min(80vw,320px,36vh);aspect-ratio:4/5;margin:20px auto 0;border-radius:6px;overflow:hidden;background:#000;border:1px solid rgba(217,190,135,.5)}
+.vf video,.vf canvas,.vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf video{transform:scaleX(-1)}
+.br{position:absolute;width:26px;height:26px;border:2px solid var(--g)}
+.br.a{left:12px;top:12px;border-right:0;border-bottom:0}.br.b{right:12px;top:12px;border-left:0;border-bottom:0}.br.c{left:12px;bottom:12px;border-right:0;border-top:0}.br.d{right:12px;bottom:12px;border-left:0;border-top:0}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 110px 'Fraunces',serif;color:var(--iv);text-shadow:0 0 30px rgba(0,0,0,.6)}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fl.go{animation:fl .6s}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+/* cryptex */
+.cx{display:flex;justify-content:center;gap:6px;margin:30px 0 8px;padding:16px 10px;border-radius:14px;background:linear-gradient(180deg,#3b2a1c,#1c120c);border:1px solid rgba(217,190,135,.5);box-shadow:inset 0 0 20px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.5);transition:box-shadow 1s}
+.cx.open{box-shadow:inset 0 0 20px rgba(0,0,0,.6),0 0 70px rgba(217,190,135,.65)}
+.wh{width:46px;height:150px;border-radius:8px;background:linear-gradient(90deg,#8a6a3a,#e6ce9b 45%,#a98544 70%,#6b4f26);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;position:relative;overflow:hidden;cursor:ns-resize}
+.wh .l{font:400 19px 'Fraunces',serif;color:rgba(42,20,16,.4);height:36px;display:flex;align-items:center}
+.wh .m{font:600 32px 'Fraunces',serif;color:#2a1410;height:50px;display:flex;align-items:center;border-top:1px solid rgba(42,20,16,.35);border-bottom:1px solid rgba(42,20,16,.35);width:100%;justify-content:center;background:rgba(255,255,255,.18)}
+.hint{font:italic 300 17px 'Fraunces',serif;color:var(--g);text-align:center;margin-top:16px;min-height:50px}
+/* final */
+#pt{position:fixed;inset:0;pointer-events:none;z-index:5}
+.title{font:300 clamp(56px,18vw,96px)/1 'Fraunces',serif;letter-spacing:.06em;text-align:center}
+.rule{width:40px;height:1px;background:var(--g);margin:24px auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.rv.v{opacity:1;transform:none}
+.sec{flex-shrink:0;width:100%;max-width:440px;margin:0 auto 54px}
+.pp{position:relative;background:#F4EBDD;color:#1B2540;border-radius:10px;padding:22px 20px 84px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pp .eb{color:var(--w)}
+.pp-g{display:grid;grid-template-columns:128px 1fr;gap:16px;margin-top:14px}
+.ph{width:128px;aspect-ratio:4/5;background:#e7dcc7;border:5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:rotate(-3deg);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.25) contrast(1.05)}
+.k{font-size:9px;font-weight:600;letter-spacing:.16em;color:var(--bl)}
+.v{font-size:14px;font-weight:600;margin:1px 0 9px}
+.stamp{position:absolute;right:14px;bottom:10px;width:104px;height:104px;border:3px double var(--w);border-radius:50%;color:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 11px 'Work Sans',sans-serif;letter-spacing:.14em;text-align:center;transform:rotate(-14deg) scale(2.4);opacity:0;mix-blend-mode:multiply}
+.stamp b{font:600 17px 'Fraunces',serif;letter-spacing:.06em}
+.stamp.go{animation:st .5s .3s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes st{to{transform:rotate(-14deg) scale(1);opacity:.85}}
+.paper{background:#F4EBDD;color:#1B2540;border-radius:3px;padding:30px 24px;box-shadow:0 16px 50px rgba(0,0,0,.5);text-align:left}
+.paper p{font:400 17px/1.6 'Fraunces',serif;color:#1B2540;margin:0 0 13px}
+.sig{font:italic 400 28px 'Fraunces',serif;color:var(--bl);text-align:right}
+.li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(217,190,135,.3)}
+.li:last-child{border-bottom:1px solid rgba(217,190,135,.3)}
+.li b{font:italic 300 15px 'Fraunces',serif;color:var(--g);width:26px;flex:none}
+.li span{font:300 19px 'Fraunces',serif}
+.li i{display:block;font:400 12px 'Work Sans',sans-serif;font-style:normal;color:rgba(244,235,221,.5);margin-top:2px}
+.bp{background:#F4EBDD;color:#1B2540;border-radius:12px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.55)}
+.bp .h{background:var(--bl);color:#F4EBDD;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding:11px 14px;font-size:9px;letter-spacing:.16em;font-weight:600}
+.bp .b{padding:18px}
+.bp .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bp .st{border-top:2px dashed var(--bl);padding:13px 18px;display:flex;justify-content:space-between;align-items:center}
+.bars{width:100px;height:32px;background:repeating-linear-gradient(90deg,#1B2540 0 2px,transparent 2px 5px,#1B2540 5px 6px,transparent 6px 9px,#1B2540 9px 12px,transparent 12px 14px)}
+.cd{display:flex;gap:18px;justify-content:center;margin:22px 0 6px}
+.cd div{min-width:62px;text-align:center}
+.cd b{display:block;font:300 46px 'Fraunces',serif;line-height:1}
+.cd span{font-size:10px;letter-spacing:.24em;color:var(--g);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="hd" id="hd"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<canvas id="pt"></canvas>
+
+<!-- 0 PORTADA -->
+<section class="scr on" id="s0"><div class="in" style="text-align:center">
+  <div class="mono">A</div>
+  <div class="eb">Cumpleaños de Ana</div>
+  <h1>Tu regalo está cerrado.</h1>
+  <p>Para abrirlo hay que ganárselo. Cuatro pruebas. Ninguna imposible. Alguna, algo vergonzosa.</p>
+  <div class="trk" id="trk"><span>Desliza para empezar</span><div class="kn" id="kn">→</div></div>
+</div></section>
+
+<!-- 1 RASCA -->
+<section class="scr" id="s1"><div class="in">
+  <div class="eb">Prueba I · Rasca</div>
+  <h2>Primera pista.</h2>
+  <p>Está bajo el oro. Rasca con el dedo hasta que se lea.</p>
+  <div class="sw">
+    <div class="under"><div class="eb" style="color:var(--w)">Nuestro destino</div><div class="c" style="margin-top:10px">41.15° N<br>8.61° O</div><div class="s">Dos noches, tú y yo,<br>en estas coordenadas.</div></div>
+    <canvas id="sc"></canvas>
+  </div>
+  <p id="s1t" style="text-align:center;font-size:13px;color:rgba(244,235,221,.5);margin-top:10px">Rascado: 0 %</p>
+  <button class="btn" id="b1" disabled onclick="show(2)">Continuar</button>
+</div></section>
+
+<!-- 2 PUZZLE -->
+<section class="scr" id="s2"><div class="in">
+  <div class="eb">Prueba II · Reconstruye</div>
+  <h2>Las piezas están giradas.</h2>
+  <p>Toca cada pieza para girarla hasta que la imagen encaje.</p>
+  <div class="pz" id="pz"></div>
+  <div class="cap" id="cap2"></div>
+  <button class="btn" id="b2" disabled onclick="show(3)">Continuar</button>
+</div></section>
+
+<!-- 3 CAMARA -->
+<section class="scr" id="s3"><div class="in" style="text-align:center">
+  <div class="eb">Prueba III · Retrato</div>
+  <h2>Foto de pasaporte.</h2>
+  <p style="margin-bottom:0">Todo viaje necesita una. Mira a la cámara y sonríe como si no te debiera nada.</p>
+  <div class="vf" id="vf">
+    <video id="vid" autoplay playsinline muted></video>
+    <img id="shot" class="hide" alt="">
+    <canvas id="cv" class="hide"></canvas>
+    <i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
+    <div class="ov hide" id="ov"></div>
+    <div class="fl" id="fl"></div>
+  </div>
+  <p id="cmsg" style="font-size:13px;color:rgba(244,235,221,.55);margin:12px 0 0">La foto se queda en tu móvil: no se envía a ningún sitio.</p>
+  <button class="btn" id="bcam" onclick="camStart()">Activar cámara</button>
+  <button class="btn hide" id="bsnap" onclick="snap()">Disparar</button>
+  <button class="btn hide" id="bagain" onclick="again()" style="margin-top:10px;background:transparent;color:var(--g);border:1px solid rgba(217,190,135,.45);box-shadow:none;font-size:12px;padding:12px">Repetir</button>
+  <button class="btn hide" id="b3" onclick="show(4)">Continuar</button>
+  <button class="btn g" id="bskip" onclick="skipCam()">Prefiero no hacerme la foto</button>
+</div></section>
+
+<!-- 4 CRYPTEX -->
+<section class="scr" id="s4"><div class="in" style="text-align:center">
+  <div class="eb">Prueba IV · Cerradura</div>
+  <h2>Seis letras.</h2>
+  <p>Lo que has rascado y lo que has reconstruido apunta a un sitio. Pon su nombre en la cerradura: desliza cada rueda arriba o abajo.</p>
+  <div class="cx" id="cx"></div>
+  <div class="hint" id="hint"></div>
+  <button class="btn g" id="bh" onclick="hintMore()">Necesito una pista</button>
+</div></section>
+
+<!-- 5 FINAL -->
+<section class="scr" id="s5" style="padding-top:70px">
+  <div class="sec" style="margin-top:8vh;text-align:center">
+    <div class="eb" style="margin-bottom:24px">Feliz cumpleaños, Ana</div>
+    <div class="title">OPORTO</div>
+    <div class="rule"></div>
+    <div class="eb" style="color:rgba(244,235,221,.7)">22 — 24 enero 2027</div>
+    <p style="margin-top:46px;font-size:13px;letter-spacing:.3em;color:rgba(217,190,135,.7);text-transform:uppercase">Sigue bajando</p>
+  </div>
+
+  <div class="sec rv">
+    <div class="pp">
+      <div class="eb">Pasaporte de cumpleaños</div>
+      <div class="pp-g">
+        <div class="ph" id="phbox"></div>
+        <div>
+          <div class="k">PASAJERA</div><div class="v">ANA</div>
+          <div class="k">DESTINO</div><div class="v">OPORTO, PORTUGAL</div>
+          <div class="k">VÁLIDO</div><div class="v">22 — 24 ENE 2027</div>
+          <div class="k">ACOMPAÑANTE</div><div class="v">LUIS (obligatorio)</div>
+        </div>
+      </div>
+      <div class="stamp" id="stamp"><span>OPORTO</span><b>22·01</b><span>ADMITIDA</span></div>
+    </div>
+  </div>
+
+  <div class="sec rv"><div class="paper">
+    <p style="font:italic 400 26px 'Fraunces',serif;color:var(--w);margin-bottom:16px">Ana,</p>
+    <p>Dos noches en Oporto. Tú y yo, sin prisa.</p>
+    <p>Salimos el viernes 22 de enero y volvemos el domingo 24. Hotel con spa, paseos a pie por el centro histórico, buena mesa y una copa de vino de Oporto cuando toque.</p>
+    <p>Haz la maleta con zapatos cómodos y algo de abrigo, por si llueve.</p>
+    <p>Feliz cumpleaños. Te quiero. Esta vez, con vistas.</p>
+    <p style="font-size:15px;font-style:italic;color:#33405F">PD: ya he pedido que no llueva. No me han contestado.</p>
+    <div class="sig">Luis</div>
+  </div></div>
+
+  <div class="sec rv">
+    <div class="eb" style="text-align:center">Lo que no nos va a faltar</div>
+    <div style="margin-top:22px">
+      <div class="li"><b>I</b><span>Livraria Lello</span></div>
+      <div class="li"><b>II</b><span>Torre dos Clérigos</span></div>
+      <div class="li"><b>III</b><span>Palácio da Bolsa</span></div>
+      <div class="li"><b>IV</b><span>El puente Dom Luís I, a pie<i>camino de Vila Nova de Gaia</i></span></div>
+      <div class="li"><b>V</b><span>Cata de vino de Oporto en Taylor's</span></div>
+      <div class="li"><b>VI</b><span>El spa del hotel</span></div>
+    </div>
+  </div>
+
+  <div class="sec rv">
+    <div class="bp">
+      <div class="h"><span>TARJETA DE EMBARQUE</span><span style="font-weight:400">EDICIÓN CUMPLEAÑOS</span></div>
+      <div class="b">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div><div class="k">DE</div><div class="f" style="font-size:27px;font-weight:600">MADRID</div></div>
+          <div style="font-size:24px;color:var(--bl)">→</div>
+          <div><div class="k">A</div><div class="f" style="font-size:27px;font-weight:600">OPORTO</div></div>
+        </div>
+        <div class="g">
+          <div><div class="k">IDA</div><div class="v" style="margin-bottom:0">Vie 22 ene 2027</div><div style="font-size:13px">Sale 15:00 · llega 15:15</div></div>
+          <div><div class="k">VUELTA</div><div class="v" style="margin-bottom:0">Dom 24 ene 2027</div><div style="font-size:13px">Sale 20:10 · llega 22:20</div></div>
+          <div><div class="k">PASAJEROS</div><div class="v" style="margin-bottom:0">Ana y Luis</div></div>
+          <div><div class="k">AEROLÍNEA</div><div class="v" style="margin-bottom:0">Air Europa · directo</div></div>
+          <div><div class="k">ASIENTO</div><div class="v" style="margin-bottom:0">Junto a ti</div></div>
+          <div><div class="k">PUERTA</div><div class="v" style="margin-bottom:0">Sin prisa</div></div>
+        </div>
+      </div>
+      <div class="st"><div class="f" style="font-size:17px;font-style:italic">2 noches para dos</div><div class="bars"></div></div>
+    </div>
+  </div>
+
+  <div class="sec rv" style="text-align:center">
+    <div class="eb">Y donde dormiremos</div>
+    <div class="rule"></div>
+    <div class="f" style="font-weight:300;font-size:clamp(30px,8vw,40px);line-height:1.15">NH Collection<br>Porto Batalha</div>
+    <p style="margin-top:20px;font-size:14px;letter-spacing:.06em;line-height:1.9">Habitación Superior<br>Desayuno incluido · Spa incluido<br>Del viernes 22 al domingo 24 de enero</p>
+  </div>
+
+  <div class="sec rv" style="text-align:center;margin-bottom:80px">
+    <div class="eb">Faltan</div>
+    <div class="cd">
+      <div><b id="d">0</b><span>días</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>min</span></div>
+    </div>
+    <div class="rule"></div>
+    <div class="f" style="font-size:24px;font-style:italic;font-weight:300">Hasta el viernes.</div>
+  </div>
+</section>
+
+<script>
+var cur=0,photo=null;
+function $(i){return document.getElementById(i)}
+function buzz(n){try{navigator.vibrate&&navigator.vibrate(n||30)}catch(e){}}
+function show(n){
+  cur=n;
+  for(var k=0;k<6;k++)$('s'+k).classList.toggle('on',k===n);
+  var ds=document.querySelectorAll('.dot');
+  for(var k=0;k<4;k++)ds[k].classList.toggle('d',k<n);
+  $('hd').style.opacity=(n>=1&&n<=4)?1:0;
+  $('s'+n).scrollTop=0;
+  if(n===1)setTimeout(initScratch,60);
+  if(n===2)initPuzzle();
+  if(n===4)initCrypt();
+  if(n===5)finalIn();
+}
+$('hd').style.opacity=0;
+
+/* ---- 0: deslizar ---- */
+(function(){
+  var t=$('trk'),k=$('kn'),sx=0,dr=false,max=0;
+  k.addEventListener('pointerdown',function(e){dr=true;sx=e.clientX;max=t.clientWidth-k.offsetWidth-8;k.setPointerCapture(e.pointerId);k.style.transition='none'});
+  k.addEventListener('pointermove',function(e){if(!dr)return;var x=Math.max(0,Math.min(max,e.clientX-sx));k.style.transform='translateX('+x+'px)';k._x=x});
+  function end(){if(!dr)return;dr=false;k.style.transition='transform .4s';if(k._x>max*.85){k.style.transform='translateX('+max+'px)';buzz(40);setTimeout(function(){show(1)},350)}else{k.style.transform='none'}k._x=0}
+  k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end);
+})();
+
+/* ---- 1: rascar ---- */
+var scDone=false;
+function initScratch(){
+  var c=$('sc'),w=c.parentNode.clientWidth,h=c.parentNode.clientHeight;
+  c.width=w;c.height=h;scDone=false;c.style.opacity=1;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#E6CE9B');g.addColorStop(.5,'#B98F46');g.addColorStop(1,'#E9D3A2');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='rgba(60,35,10,.12)';x.lineWidth=1;
+  for(var i=-h;i<w;i+=14){x.beginPath();x.moveTo(i,0);x.lineTo(i+h,h);x.stroke()}
+  x.fillStyle='rgba(60,35,10,.55)';x.font='italic 300 26px Fraunces,Georgia,serif';x.textAlign='center';x.fillText('rasca aquí',w/2,h/2+8);
+  var down=false,n=0;
+  function pos(e){var r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  function sc(e){var p=pos(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p[0],p[1],24,0,7);x.fill();x.globalCompositeOperation='source-over';if(++n%6===0)chk()}
+  function chk(){
+    if(scDone)return;
+    var d=x.getImageData(0,0,w,h).data,t=0,z=0;
+    for(var i=3;i<d.length;i+=64){t++;if(d[i]<40)z++}
+    var p=Math.round(z/t*100);$('s1t').textContent='Rascado: '+Math.min(p,100)+' %';
+    if(p>=45){scDone=true;c.style.opacity=0;buzz([30,40,30]);$('b1').disabled=false;$('s1t').textContent='Listo. Apúntalo.'}
+  }
+  c.onpointerdown=function(e){down=true;c.setPointerCapture(e.pointerId);sc(e)};
+  c.onpointermove=function(e){if(down)sc(e)};
+  c.onpointerup=function(){down=false;chk()};c.onpointercancel=c.onpointerup;
+}
+
+/* ---- 2: puzzle ---- */
+var pzInit=false,rot=[];
+function drawBridge(){
+  var S=600,o=document.createElement('canvas');o.width=o.height=S;var x=o.getContext('2d');
+  var sky=x.createLinearGradient(0,0,0,360);sky.addColorStop(0,'#1b1238');sky.addColorStop(.55,'#8a2f4a');sky.addColorStop(1,'#f0a060');
+  x.fillStyle=sky;x.fillRect(0,0,S,442);
+  for(var i=0;i<26;i++){x.fillStyle='rgba(255,240,220,'+(.15+((i*37)%10)/25)+')';x.fillRect((i*97)%S,(i*53)%180,2,2)}
+  var gl=x.createRadialGradient(410,300,10,410,300,130);gl.addColorStop(0,'rgba(255,220,140,.9)');gl.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=gl;x.fillRect(250,160,320,320);
+  x.fillStyle='#ffe3a1';x.beginPath();x.arc(410,300,40,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.ellipse(150,120,90,14,0,0,7);x.fill();x.beginPath();x.ellipse(470,70,70,10,0,0,7);x.fill();
+  x.fillStyle='#2a1a2e';x.beginPath();x.moveTo(0,441);x.lineTo(0,392);x.quadraticCurveTo(170,372,330,412);x.quadraticCurveTo(480,338,600,350);x.lineTo(600,441);x.fill();
+  var cols=['#c9803f','#e9d3a2','#a1344a','#d99a4e','#8c5a3a'];
+  for(var i=0;i<9;i++){var bx=i*30,bh=40+((i*29)%34);x.fillStyle=cols[i%5];x.fillRect(bx,440-bh,28,bh);x.fillStyle='rgba(20,10,20,.55)';x.fillRect(bx+6,440-bh+10,6,8);x.fillRect(bx+16,440-bh+10,6,8)}
+  var wt=x.createLinearGradient(0,440,0,S);wt.addColorStop(0,'#3d2a55');wt.addColorStop(1,'#0c1530');x.fillStyle=wt;x.fillRect(0,440,S,160);
+  for(var i=0;i<20;i++){x.fillStyle='rgba(255,215,140,'+(.5-i*.02)+')';x.fillRect(395+((i*13)%30)-15,448+i*7,34-i,2)}
+  for(var i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.07)';x.fillRect((i*83)%S,450+(i*41)%140,40,1)}
+  x.strokeStyle='#0b0814';x.lineWidth=7;x.lineCap='round';
+  x.beginPath();x.moveTo(20,236);x.lineTo(600,236);x.stroke();
+  x.lineWidth=5;x.beginPath();x.moveTo(60,420);x.lineTo(600,420);x.stroke();
+  x.lineWidth=9;x.beginPath();x.moveTo(110,420);x.quadraticCurveTo(335,60,560,420);x.stroke();
+  x.lineWidth=2;
+  for(var t=.1;t<=.9;t+=.04){var px=(1-t)*(1-t)*110+2*t*(1-t)*335+t*t*560,py=(1-t)*(1-t)*420+2*t*(1-t)*60+t*t*420;x.beginPath();x.moveTo(px,py);x.lineTo(px,py<236?236:420);x.stroke();x.beginPath();x.moveTo(px,py);x.lineTo(px,420);x.stroke()}
+  x.lineWidth=6;x.beginPath();x.moveTo(60,236);x.lineTo(60,436);x.moveTo(110,420);x.lineTo(110,446);x.moveTo(560,420);x.lineTo(560,446);x.stroke();
+  return o;
+}
+function initPuzzle(){
+  if(pzInit)return;pzInit=true;
+  var src=drawBridge(),pz=$('pz'),N=3,T=src.width/N;
+  for(var i=0;i<9;i++){
+    var d=document.createElement('div');d.className='tl';
+    var c=document.createElement('canvas');c.width=c.height=200;
+    c.getContext('2d').drawImage(src,(i%N)*T,Math.floor(i/N)*T,T,T,0,0,200,200);
+    var r=(i===4)?1:Math.floor(Math.random()*4);if(i===0||i===8)r=r||2;
+    rot[i]=r;c.style.transform='rotate('+(r*90)+'deg)';
+    (function(i,c){d.onclick=function(){if($('pz').classList.contains('ok'))return;rot[i]++;c.style.transform='rotate('+(rot[i]*90)+'deg)';buzz(10);setTimeout(pzChk,380)}})(i,c);
+    d.appendChild(c);pz.appendChild(d);
+  }
+}
+function pzChk(){
+  for(var i=0;i<9;i++)if(rot[i]%4!==0)return;
+  $('pz').classList.add('ok');buzz([30,40,60]);
+  $('cap2').textContent='Un puente de hierro, dos pisos y un río debajo.';
+  $('b2').disabled=false;
+}
+
+/* ---- 3: cámara ---- */
+var stream=null;
+function camStart(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail();return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:1200}},audio:false}).then(function(s){
+    stream=s;$('vid').srcObject=s;$('bcam').classList.add('hide');$('bsnap').classList.remove('hide');$('cmsg').textContent='Encuádrate dentro de las esquinas.';
+  }).catch(camFail);
+}
+function camFail(){$('cmsg').textContent='La cámara no está disponible aquí. No pasa nada: puedes saltarte la foto.';$('bcam').classList.add('hide')}
+function snap(){
+  var ov=$('ov'),n=3;$('bsnap').disabled=true;ov.classList.remove('hide');ov.textContent=n;
+  var iv=setInterval(function(){n--;if(n>0){ov.textContent=n;buzz(15)}else{clearInterval(iv);ov.classList.add('hide');take()}},900);
+}
+function take(){
+  var v=$('vid'),c=$('cv'),w=v.videoWidth||480,h=v.videoHeight||600,tw=480,th=600;
+  c.width=tw;c.height=th;var x=c.getContext('2d');
+  var sr=w/h,tr=tw/th,sw,sh,sx,sy;
+  if(sr>tr){sh=h;sw=h*tr;sx=(w-sw)/2;sy=0}else{sw=w;sh=w/tr;sx=0;sy=(h-sh)/2}
+  x.save();x.translate(tw,0);x.scale(-1,1);x.drawImage(v,sx,sy,sw,sh,0,0,tw,th);x.restore();
+  photo=c.toDataURL('image/jpeg',.85);
+  $('fl').classList.remove('go');void $('fl').offsetWidth;$('fl').classList.add('go');buzz(60);
+  $('shot').src=photo;$('shot').classList.remove('hide');$('vid').classList.add('hide');
+  stopCam();$('bsnap').classList.add('hide');$('bsnap').disabled=false;
+  $('bagain').classList.remove('hide');$('b3').classList.remove('hide');$('bskip').classList.add('hide');
+  $('cmsg').textContent='Muy bien. Esta foto saldrá en tu pasaporte.';
+}
+function stopCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+function again(){
+  $('shot').classList.add('hide');$('vid').classList.remove('hide');photo=null;
+  $('bagain').classList.add('hide');$('b3').classList.add('hide');$('bskip').classList.remove('hide');$('bcam').classList.remove('hide');camStart();
+}
+function skipCam(){stopCam();photo=null;show(4)}
+
+/* ---- 4: cerradura ---- */
+var L=[],cxInit=false,hc=0,WORD='OPORTO';
+function initCrypt(){
+  if(cxInit)return;cxInit=true;var cx=$('cx');
+  for(var i=0;i<6;i++){
+    L[i]=Math.floor(Math.random()*26);if(String.fromCharCode(65+L[i])===WORD[i])L[i]=(L[i]+7)%26;
+    var w=document.createElement('div');w.className='wh';w.innerHTML='<div class="l"></div><div class="m"></div><div class="l"></div>';
+    cx.appendChild(w);wheel(w,i);rd(i);
+  }
+}
+function rd(i){var w=$('cx').children[i],ch=function(k){return String.fromCharCode(65+((L[i]+k+26)%26))};
+  w.children[0].textContent=ch(-1);w.children[1].textContent=ch(0);w.children[2].textContent=ch(1)}
+function wheel(w,i){
+  var sy=0,acc=0,dr=false;
+  w.addEventListener('pointerdown',function(e){dr=true;sy=e.clientY;acc=0;w.setPointerCapture(e.pointerId)});
+  w.addEventListener('pointermove',function(e){if(!dr)return;var dy=e.clientY-sy;sy=e.clientY;acc+=dy;
+    while(acc>=30){acc-=30;L[i]=(L[i]-1+26)%26;rd(i);buzz(6)}
+    while(acc<=-30){acc+=30;L[i]=(L[i]+1)%26;rd(i);buzz(6)}
+    ck()});
+  w.addEventListener('pointerup',function(e){dr=false});w.addEventListener('pointercancel',function(){dr=false});
+  w.addEventListener('click',function(e){var r=w.getBoundingClientRect(),y=e.clientY-r.top;if(Math.abs(acc)>3)return;
+    if(y<r.height*.33){L[i]=(L[i]-1+26)%26;rd(i);ck()}else if(y>r.height*.67){L[i]=(L[i]+1)%26;rd(i);ck()}});
+}
+var solved=false;
+function ck(){
+  if(solved)return;
+  var s='';for(var i=0;i<6;i++)s+=String.fromCharCode(65+L[i]);
+  if(s===WORD){solved=true;buzz([40,60,40,60,120]);$('cx').classList.add('open');$('hint').textContent='Abriendo…';setTimeout(function(){show(5)},1700)}
+}
+function hintMore(){
+  hc++;
+  var t=['Es una ciudad. Empieza y acaba por la misma letra.','Las coordenadas de la primera prueba y el puente de la segunda llevan al mismo sitio.','Dos noches, un vino con su nombre y un río. Seis letras.'];
+  $('hint').textContent=t[Math.min(hc-1,2)];
+}
+
+/* ---- 5: final ---- */
+var fin=false;
+function finalIn(){
+  var b=$('phbox');
+  if(photo){b.innerHTML='<img src="'+photo+'" alt="">'}
+  else{b.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:italic 300 64px Fraunces,serif;color:#7A1E2C">A</div>'}
+  if(!fin){fin=true;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');if(e.target.querySelector('#stamp'))setTimeout(function(){$('stamp').classList.add('go');buzz(40)},900);io.unobserve(e.target)}})},{root:$('s5'),threshold:.25});
+    [].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)});
+    sparks();
+  }
+}
+function sparks(){
+  var c=$('pt'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var P=[];for(var i=0;i<70;i++)P.push({x:Math.random()*c.width,y:c.height+Math.random()*c.height,r:Math.random()*2+.6,v:Math.random()*.7+.3,a:Math.random()*.7+.2});
+  var t0=Date.now();
+  (function f(){var el=Date.now()-t0;x.clearRect(0,0,c.width,c.height);
+    P.forEach(function(p){p.y-=p.v;p.x+=Math.sin((p.y+p.r*50)/40)*.3;x.fillStyle='rgba(230,206,155,'+(p.a*Math.max(0,1-el/12000))+')';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    if(el<12000)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+function tick(){var t=Date.UTC(2027,0,22,14,0,0)-Date.now();if(t<0)t=0;
+  $('d').textContent=Math.floor(t/864e5);$('h').textContent=Math.floor(t%864e5/36e5);$('m').textContent=Math.floor(t%36e5/6e4)}
+tick();setInterval(tick,30000);
+
+/* ---- modo prueba: solo con ?prueba en la dirección ---- */
+(function(){
+  var q=new URLSearchParams(location.search);if(!q.has('prueba'))return;
+  var bar=document.createElement('div');bar.id='test';
+  bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;gap:6px;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(0,0,0,.75)';
+  ['Inicio','I','II','III','IV','Final'].forEach(function(t,n){var b=document.createElement('button');b.textContent=t;b.style.cssText='min-width:44px;height:40px;border:1px solid #D9BE87;background:none;color:#D9BE87;border-radius:8px;font:500 13px sans-serif';b.onclick=function(){stopCam();show(n)};bar.appendChild(b)});
+  document.body.appendChild(bar);
+  var n=parseInt(q.get('prueba'),10);if(n>=1&&n<=5)show(n);
+  var first=null;
+  function look(){fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
+    if(!t)return;if(first===null){first=t;return}
+    if(t!==first){stopCam();location.replace(location.pathname+'?prueba='+cur+'&t='+Date.now())}}).catch(function(){})}
+  look();setInterval(look,6000);
+})();
+</script>
+</body>
+</html>
